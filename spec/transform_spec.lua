@@ -1,0 +1,20 @@
+local Transform = require("src.transform")
+
+describe("transform", function()
+  it("drops out-of-range values to zero", function()
+    local t = Transform.new(1.0)
+    local result = t:normalize({ 5000, 10 })
+    assert.are.equal(0, result[1])
+    assert.are.equal(10, result[2])
+  end)
+
+  it("clips to bounds", function()
+    assert.are.equal(3, Transform.clip(5, 0, 3))
+    assert.are.equal(0, Transform.clip(-2, 0, 3))
+  end)
+
+  it("rescales by the configured factor", function()
+    local t = Transform.new(0.5)
+    assert.is_true(t:normalize({ 10 })[1] == 5)
+  end)
+end)
